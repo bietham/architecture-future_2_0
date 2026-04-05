@@ -1,0 +1,100 @@
+<mxfile host="app.diagrams.net" modified="2026-04-03T12:00:00.000Z" agent="Claude" version="24.0.0" type="device">
+  <diagram id="moscow" name="MoSCoW Prioritization">
+    <mxGraphModel dx="1800" dy="1400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1800" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- Title -->
+        <mxCell id="title" value="&lt;b&gt;MoSCoW: Приоритизация проблем «Будущее 2.0»&lt;/b&gt;&lt;br&gt;Связь с целями бизнеса: выручка, time-to-market, качество сервисов, compliance" style="text;html=1;align=center;verticalAlign=middle;resizable=0;points=[];autosize=1;strokeColor=none;fillColor=none;fontSize=16;" vertex="1" parent="1">
+          <mxGeometry x="400" y="20" width="700" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== MUST HAVE ===== -->
+        <mxCell id="must_header" value="&lt;b&gt;MUST HAVE&lt;/b&gt;&lt;br&gt;&lt;i&gt;Без этого бизнес не может функционировать через год&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6443C;fontColor=#ffffff;strokeColor=#B83530;fontSize=14;arcSize=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="2320" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="must_1" value="&lt;b&gt;П1. Миграция с SQL Server 2008&lt;br&gt;на облачный DWH&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Почему MUST:&lt;/b&gt; SQL Server 2008 не поддерживается&lt;br&gt;с 2019 года. Без патчей безопасности невозможно&lt;br&gt;пройти аудит банковского направления.&lt;br&gt;Риск штрафов регуляторов.&lt;br&gt;&lt;br&gt;&lt;b&gt;Цель бизнеса:&lt;/b&gt; Compliance, защита выручки&lt;br&gt;&lt;b&gt;Страдающие сценарии:&lt;/b&gt; Все аналитические,&lt;br&gt;регуляторные, финансовые" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDECEA;strokeColor=#E6443C;fontSize=11;arcSize=6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="155" width="370" height="240" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="must_2" value="&lt;b&gt;П2. Доменное разделение данных&lt;br&gt;(медицина / финтех / корпоратив / ИИ)&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Почему MUST:&lt;/b&gt; Без доменов невозможно&lt;br&gt;обеспечить изоляцию медицинских данных&lt;br&gt;от витрины. Невозможно независимое&lt;br&gt;развитие направлений.&lt;br&gt;&lt;br&gt;&lt;b&gt;Цель бизнеса:&lt;/b&gt; Time-to-market, compliance&lt;br&gt;&lt;b&gt;Страдающие сценарии:&lt;/b&gt; Интеграция новых&lt;br&gt;бизнесов, независимые релизы" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDECEA;strokeColor=#E6443C;fontSize=11;arcSize=6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="430" y="155" width="370" height="240" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="must_3" value="&lt;b&gt;П3. Замена ESB на Kafka +&lt;br&gt;API Gateway&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Почему MUST:&lt;/b&gt; ESB — единая точка отказа.&lt;br&gt;Сбой останавливает банковские операции&lt;br&gt;(прямой ущерб выручке). Нет гарантии&lt;br&gt;доставки при сбоях.&lt;br&gt;&lt;br&gt;&lt;b&gt;Цель бизнеса:&lt;/b&gt; Защита выручки,&lt;br&gt;отказоустойчивость&lt;br&gt;&lt;b&gt;Страдающие сценарии:&lt;/b&gt; Финтех-операции,&lt;br&gt;обмен данными между доменами" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDECEA;strokeColor=#E6443C;fontSize=11;arcSize=6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="820" y="155" width="370" height="240" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="must_4" value="&lt;b&gt;П4. Изоляция медицинских&lt;br&gt;персональных данных&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Почему MUST:&lt;/b&gt; Регуляторное требование.&lt;br&gt;Мед. карты и истории болезней не должны&lt;br&gt;попадать в витрину. Сейчас физически&lt;br&gt;в одной БД. Риск утечки.&lt;br&gt;&lt;br&gt;&lt;b&gt;Цель бизнеса:&lt;/b&gt; Compliance, репутация&lt;br&gt;&lt;b&gt;Страдающие сценарии:&lt;/b&gt; Аудит, защита&lt;br&gt;персональных данных" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDECEA;strokeColor=#E6443C;fontSize=11;arcSize=6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="155" width="370" height="240" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="must_5" value="&lt;b&gt;П5. Портал самообслуживания&lt;br&gt;(MVP витрины данных)&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Почему MUST:&lt;/b&gt; Прямое требование бизнеса.&lt;br&gt;Финальная цель через год — работающий&lt;br&gt;портал, где пользователи строят отчёты&lt;br&gt;по своим данным.&lt;br&gt;&lt;br&gt;&lt;b&gt;Цель бизнеса:&lt;/b&gt; Скорость принятия решений,&lt;br&gt;self-service аналитика&lt;br&gt;&lt;b&gt;Страдающие сценарии:&lt;/b&gt; Вся управленческая&lt;br&gt;и операционная отчётность" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FDECEA;strokeColor=#E6443C;fontSize=11;arcSize=6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="1600" y="155" width="370" height="240" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== SHOULD HAVE ===== -->
+        <mxCell id="should_header" value="&lt;b&gt;SHOULD HAVE&lt;/b&gt;&lt;br&gt;&lt;i&gt;Важно для полноценной работы, но можно временно обойтись без этого&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5A623;fontColor=#ffffff;strokeColor=#D4881D;fontSize=14;arcSize=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="2320" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="should_1" value="&lt;b&gt;П6. Семантический слой&lt;br&gt;(dbt / Cube.js)&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Почему SHOULD:&lt;/b&gt; Единые метрики и определения&lt;br&gt;критичны для доверия к данным. Но на старте&lt;br&gt;портал может работать на прямых SQL-запросах&lt;br&gt;к Cloud DWH.&lt;br&gt;&lt;br&gt;&lt;b&gt;Цель бизнеса:&lt;/b&gt; Качество аналитики&lt;br&gt;&lt;b&gt;Страдающие сценарии:&lt;/b&gt; Доверие к отчётам,&lt;br&gt;единообразие метрик между доменами" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3E0;strokeColor=#F5A623;fontSize=11;arcSize=6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="485" width="370" height="230" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="should_2" value="&lt;b&gt;П7. Замена PowerBuilder&lt;br&gt;на веб-приложение&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Почему SHOULD:&lt;/b&gt; PowerBuilder крайне устарел,&lt;br&gt;но формально продолжает работать.&lt;br&gt;Замена ускорит работу операторов и откроет&lt;br&gt;мобильный доступ.&lt;br&gt;&lt;br&gt;&lt;b&gt;Цель бизнеса:&lt;/b&gt; Качество мед. сервисов,&lt;br&gt;скорость обслуживания пациентов&lt;br&gt;&lt;b&gt;Страдающие сценарии:&lt;/b&gt; Работа операторов,&lt;br&gt;наём персонала" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3E0;strokeColor=#F5A623;fontSize=11;arcSize=6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="430" y="485" width="370" height="230" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="should_3" value="&lt;b&gt;П8. Каталог данных&lt;br&gt;(DataHub / Atlan)&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Почему SHOULD:&lt;/b&gt; Без каталога аналитики&lt;br&gt;теряют время на поиск данных. При росте&lt;br&gt;доменов проблема усилится.&lt;br&gt;Но в первый год можно вести документацию&lt;br&gt;вручную.&lt;br&gt;&lt;br&gt;&lt;b&gt;Цель бизнеса:&lt;/b&gt; Скорость аналитики, data governance&lt;br&gt;&lt;b&gt;Страдающие сценарии:&lt;/b&gt; Поиск данных,&lt;br&gt;подключение новых бизнесов" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3E0;strokeColor=#F5A623;fontSize=11;arcSize=6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="820" y="485" width="370" height="230" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="should_4" value="&lt;b&gt;П9. Оркестрация пайплайнов&lt;br&gt;(Airflow)&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Почему SHOULD:&lt;/b&gt; Централизованный оркестратор&lt;br&gt;нужен для надёжного ELT. Без него домены&lt;br&gt;могут запускать пайплайны вручную или&lt;br&gt;через cron, но это хрупко.&lt;br&gt;&lt;br&gt;&lt;b&gt;Цель бизнеса:&lt;/b&gt; Надёжность данных&lt;br&gt;&lt;b&gt;Страдающие сценарии:&lt;/b&gt; Актуальность данных&lt;br&gt;в витрине, SLA на свежесть отчётов" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3E0;strokeColor=#F5A623;fontSize=11;arcSize=6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="485" width="370" height="230" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== COULD HAVE ===== -->
+        <mxCell id="could_header" value="&lt;b&gt;COULD HAVE&lt;/b&gt;&lt;br&gt;&lt;i&gt;Желательно, но может подождать до следующей итерации&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#4A90D9;fontColor=#ffffff;strokeColor=#357ABD;fontSize=14;arcSize=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="740" width="2320" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="could_1" value="&lt;b&gt;П10. MLOps платформа&lt;br&gt;для ИИ-сервисов&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Почему COULD:&lt;/b&gt; ИИ-сервисы уже работают.&lt;br&gt;MLOps улучшит процесс, но не блокирует&lt;br&gt;основные задачи трансформации.&lt;br&gt;&lt;br&gt;&lt;b&gt;Цель бизнеса:&lt;/b&gt; Качество ИИ-диагностики&lt;br&gt;&lt;b&gt;Сценарии:&lt;/b&gt; Версионирование моделей,&lt;br&gt;A/B тестирование" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#4A90D9;fontSize=11;arcSize=6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="805" width="370" height="210" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="could_2" value="&lt;b&gt;П11. Feature Store&lt;br&gt;для ML-моделей&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Почему COULD:&lt;/b&gt; Повысит эффективность&lt;br&gt;работы data science команды, но&lt;br&gt;не является блокером.&lt;br&gt;&lt;br&gt;&lt;b&gt;Цель бизнеса:&lt;/b&gt; Ускорение разработки моделей&lt;br&gt;&lt;b&gt;Сценарии:&lt;/b&gt; Переиспользование фичей,&lt;br&gt;ускорение экспериментов" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#4A90D9;fontSize=11;arcSize=6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="430" y="805" width="370" height="210" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="could_3" value="&lt;b&gt;П12. Продвинутый&lt;br&gt;конструктор отчётов&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Почему COULD:&lt;/b&gt; MVP портала покроет&lt;br&gt;типовые сценарии. Гибкий конструктор&lt;br&gt;для нестандартных запросов может&lt;br&gt;быть добавлен позже.&lt;br&gt;&lt;br&gt;&lt;b&gt;Цель бизнеса:&lt;/b&gt; Гибкость аналитики&lt;br&gt;&lt;b&gt;Сценарии:&lt;/b&gt; Ad-hoc запросы,&lt;br&gt;нестандартные срезы" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E3F2FD;strokeColor=#4A90D9;fontSize=11;arcSize=6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="820" y="805" width="370" height="210" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== WON'T HAVE (this time) ===== -->
+        <mxCell id="wont_header" value="&lt;b&gt;WON'T HAVE (на этом этапе)&lt;/b&gt;&lt;br&gt;&lt;i&gt;Осознанно откладываем на следующий этап&lt;/i&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;fontColor=#ffffff;strokeColor=#666666;fontSize=14;arcSize=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1040" width="2320" height="50" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="wont_1" value="&lt;b&gt;П13. Полный вывод&lt;br&gt;Legacy DWH из эксплуатации&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Почему WON'T:&lt;/b&gt; Допускается временное&lt;br&gt;сохранение легаси в отдельных доменах.&lt;br&gt;Полная миграция всех данных за год&lt;br&gt;нереалистична и рискованна.&lt;br&gt;&lt;br&gt;&lt;b&gt;Следующий этап:&lt;/b&gt; Год 2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#999999;fontSize=11;arcSize=6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1105" width="370" height="190" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="wont_2" value="&lt;b&gt;П14. Полный вывод&lt;br&gt;Legacy ESB&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Почему WON'T:&lt;/b&gt; Новые интеграции пойдут&lt;br&gt;через Kafka/API GW. Но перенос всех&lt;br&gt;существующих маршрутов за год — слишком&lt;br&gt;высокий риск. ESB остаётся для&lt;br&gt;непереведённых потоков.&lt;br&gt;&lt;br&gt;&lt;b&gt;Следующий этап:&lt;/b&gt; Год 2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#999999;fontSize=11;arcSize=6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="430" y="1105" width="370" height="190" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="wont_3" value="&lt;b&gt;П15. Интеграция фармы&lt;br&gt;и производителя электроники&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Почему WON'T:&lt;/b&gt; В «ближайших планах»,&lt;br&gt;но не в рамках годового горизонта.&lt;br&gt;Архитектура проектируется так, чтобы&lt;br&gt;подключение было простым (новый домен).&lt;br&gt;&lt;br&gt;&lt;b&gt;Следующий этап:&lt;/b&gt; Год 2–3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#999999;fontSize=11;arcSize=6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="820" y="1105" width="370" height="190" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="wont_4" value="&lt;b&gt;П16. Геораспределённое&lt;br&gt;развёртывание&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;Почему WON'T:&lt;/b&gt; Упоминается в планах,&lt;br&gt;но на первом этапе достаточно&lt;br&gt;одного облачного региона с резервным&lt;br&gt;копированием.&lt;br&gt;&lt;br&gt;&lt;b&gt;Следующий этап:&lt;/b&gt; Год 2–3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F5F5F5;strokeColor=#999999;fontSize=11;arcSize=6;verticalAlign=top;align=left;spacingLeft=10;spacingTop=5;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="1105" width="370" height="190" as="geometry"/>
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
