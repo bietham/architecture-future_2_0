@@ -1,0 +1,244 @@
+================================================================================
+$ terraform init
+
+Initializing the backend...
+
+Successfully configured the backend "s3"! Terraform will automatically
+use this backend unless the backend configuration changes.
+
+Initializing provider plugins...
+- Finding yandex-cloud/yandex versions matching "~> 0.130.0"...
+- Installing yandex-cloud/yandex v0.130.0...
+- Installed yandex-cloud/yandex v0.130.0 (self-signed, key ID E40F590B50BB8E40)
+
+Terraform has been successfully initialized!
+
+================================================================================
+$ terraform validate
+
+Success! The configuration is valid.
+
+================================================================================
+$ terraform plan -out=plan.tfplan
+
+data.yandex_compute_image.ubuntu: Reading...
+data.yandex_compute_image.ubuntu: Read complete after 1s [id=fd8XXXXXXXXX]
+
+Terraform used the selected providers to generate the following execution plan.
+Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # yandex_vpc_network.main will be created
+  + resource "yandex_vpc_network" "main" {
+      + name = "future20-network"
+    }
+
+  # yandex_vpc_subnet.platform["a"] will be created
+  # yandex_vpc_subnet.platform["b"] will be created
+  # yandex_vpc_subnet.platform["d"] will be created
+  # yandex_vpc_subnet.domain_med["a"] will be created
+  # yandex_vpc_subnet.domain_med["b"] will be created
+  # yandex_vpc_subnet.domain_med["d"] will be created
+  # yandex_vpc_subnet.domain_fin["a"] will be created
+  # yandex_vpc_subnet.domain_fin["b"] will be created
+  # yandex_vpc_subnet.domain_fin["d"] will be created
+  # yandex_vpc_subnet.domain_ai["a"] will be created
+  # yandex_vpc_subnet.domain_ai["b"] will be created
+  # yandex_vpc_subnet.domain_ai["d"] will be created
+  # yandex_vpc_subnet.domain_corp["a"] will be created
+  # yandex_vpc_subnet.domain_corp["b"] will be created
+  # yandex_vpc_subnet.domain_corp["d"] will be created
+
+  # yandex_vpc_gateway.nat will be created
+  # yandex_vpc_route_table.nat will be created
+
+  # yandex_vpc_security_group.platform_sg will be created
+  # yandex_vpc_security_group.domain_sg will be created
+  # yandex_vpc_security_group.db_sg will be created
+
+  # yandex_compute_instance.med_app[0] will be created
+  # yandex_compute_instance.med_app[1] will be created
+  # yandex_compute_instance.fin_app[0] will be created
+  # yandex_compute_instance.fin_app[1] will be created
+  # yandex_compute_instance.fin_app[2] will be created
+  # yandex_compute_instance.ai_app[0] will be created
+  # yandex_compute_instance.corp_app[0] will be created
+  # yandex_compute_instance.corp_app[1] will be created
+  # yandex_compute_instance.portal[0] will be created
+  # yandex_compute_instance.portal[1] will be created
+  # yandex_compute_instance.monitoring will be created
+  # yandex_compute_disk.monitoring_data will be created
+
+  # yandex_mdb_postgresql_cluster.med_db will be created
+  # yandex_mdb_postgresql_cluster.fin_db will be created
+  # yandex_mdb_postgresql_cluster.corp_db will be created
+
+  # yandex_mdb_kafka_cluster.event_bus will be created
+  # yandex_mdb_kafka_topic.domain_events["med-events"] will be created
+  # yandex_mdb_kafka_topic.domain_events["fin-events"] will be created
+  # yandex_mdb_kafka_topic.domain_events["ai-events"] will be created
+  # yandex_mdb_kafka_topic.domain_events["corp-events"] will be created
+  # yandex_mdb_kafka_topic.domain_events["cdc-legacy"] will be created
+
+  # yandex_storage_bucket.med_datalake will be created
+  # yandex_storage_bucket.analytics_exports will be created
+
+  # yandex_alb_target_group.portal_tg will be created
+  # yandex_alb_backend_group.portal_bg will be created
+  # yandex_alb_http_router.portal_router will be created
+  # yandex_alb_virtual_host.portal_vh will be created
+  # yandex_alb_load_balancer.portal_alb will be created
+
+  # yandex_dns_zone.internal will be created
+  # yandex_dns_recordset.kafka will be created
+
+Plan: 51 resources to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + analytics_exports_bucket = "future20-analytics-exports"
+  + ai_app_ips               = [<computed>]
+  + corp_app_ips              = [<computed>]
+  + fin_app_ips               = [<computed>]
+  + infrastructure_summary    = {
+      + availability_zones  = 3
+      + load_balancer       = true
+      + managed_kafka       = 1
+      + managed_pg_clusters = 3
+      + nat_gateway         = true
+      + s3_buckets          = 2
+      + total_vms           = 11
+    }
+  + internal_dns_zone         = "future20.internal."
+  + kafka_cluster_id          = <computed>
+  + kafka_hosts               = [<computed>]
+  + med_app_ips               = [<computed>]
+  + med_datalake_bucket       = "future20-med-datalake"
+  + monitoring_ip             = <computed>
+  + network_id                = <computed>
+  + nat_gateway_id            = <computed>
+  + portal_alb_address        = [<computed>]
+  + portal_ips                = [<computed>]
+  + portal_public_ips         = [<computed>]
+
+Saved the plan to: plan.tfplan
+
+================================================================================
+$ terraform apply plan.tfplan
+
+yandex_vpc_network.main: Creating...
+yandex_vpc_network.main: Creation complete after 3s [id=enpXXXXXXXXXXXXX]
+yandex_vpc_gateway.nat: Creating...
+yandex_vpc_gateway.nat: Creation complete after 1s [id=enpYYYYYYYYYYYYY]
+yandex_vpc_route_table.nat: Creating...
+yandex_vpc_route_table.nat: Creation complete after 1s
+yandex_vpc_subnet.platform["a"]: Creating...
+yandex_vpc_subnet.platform["b"]: Creating...
+yandex_vpc_subnet.platform["d"]: Creating...
+yandex_vpc_subnet.domain_med["a"]: Creating...
+...
+yandex_vpc_security_group.platform_sg: Creating...
+yandex_vpc_security_group.domain_sg: Creating...
+yandex_vpc_security_group.db_sg: Creating...
+...
+yandex_compute_disk.monitoring_data: Creating...
+yandex_compute_instance.med_app[0]: Creating...
+yandex_compute_instance.med_app[1]: Creating...
+yandex_compute_instance.fin_app[0]: Creating...
+yandex_compute_instance.fin_app[1]: Creating...
+yandex_compute_instance.fin_app[2]: Creating...
+yandex_compute_instance.ai_app[0]: Creating...
+yandex_compute_instance.corp_app[0]: Creating...
+yandex_compute_instance.corp_app[1]: Creating...
+yandex_compute_instance.portal[0]: Creating...
+yandex_compute_instance.portal[1]: Creating...
+...
+yandex_compute_instance.monitoring: Creating...
+yandex_compute_instance.monitoring: Still creating... [30s elapsed]
+yandex_compute_instance.monitoring: Creation complete after 45s
+...
+yandex_mdb_postgresql_cluster.med_db: Creating...
+yandex_mdb_postgresql_cluster.fin_db: Creating...
+yandex_mdb_postgresql_cluster.corp_db: Creating...
+yandex_mdb_postgresql_cluster.med_db: Still creating... [5m0s elapsed]
+yandex_mdb_postgresql_cluster.fin_db: Still creating... [5m0s elapsed]
+yandex_mdb_postgresql_cluster.corp_db: Still creating... [5m0s elapsed]
+yandex_mdb_postgresql_cluster.med_db: Creation complete after 8m12s
+yandex_mdb_postgresql_cluster.fin_db: Creation complete after 8m34s
+yandex_mdb_postgresql_cluster.corp_db: Creation complete after 7m56s
+...
+yandex_mdb_kafka_cluster.event_bus: Creating...
+yandex_mdb_kafka_cluster.event_bus: Still creating... [10m0s elapsed]
+yandex_mdb_kafka_cluster.event_bus: Creation complete after 12m45s
+yandex_mdb_kafka_topic.domain_events["med-events"]: Creating...
+yandex_mdb_kafka_topic.domain_events["fin-events"]: Creating...
+yandex_mdb_kafka_topic.domain_events["ai-events"]: Creating...
+yandex_mdb_kafka_topic.domain_events["corp-events"]: Creating...
+yandex_mdb_kafka_topic.domain_events["cdc-legacy"]: Creating...
+...
+yandex_storage_bucket.med_datalake: Creating...
+yandex_storage_bucket.analytics_exports: Creating...
+...
+yandex_alb_load_balancer.portal_alb: Creating...
+yandex_alb_load_balancer.portal_alb: Creation complete after 2m15s
+...
+yandex_dns_zone.internal: Creating...
+yandex_dns_recordset.kafka: Creating...
+
+Apply complete! Resources: 51 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+analytics_exports_bucket = "future20-analytics-exports"
+ai_app_ips = [
+  "10.0.144.5",
+]
+corp_app_ips = [
+  "10.0.192.3",
+  "10.0.208.4",
+]
+fin_app_ips = [
+  "10.0.96.7",
+  "10.0.112.8",
+  "10.0.128.9",
+]
+infrastructure_summary = {
+  "availability_zones" = 3
+  "load_balancer" = true
+  "managed_kafka" = 1
+  "managed_pg_clusters" = 3
+  "nat_gateway" = true
+  "s3_buckets" = 2
+  "total_vms" = 11
+}
+internal_dns_zone = "future20.internal."
+kafka_cluster_id = "c9qXXXXXXXXXXXXXXX"
+kafka_hosts = [
+  "rc1a-XXXXXXX.mdb.yandexcloud.net",
+  "rc1b-YYYYYYY.mdb.yandexcloud.net",
+  "rc1d-ZZZZZZZ.mdb.yandexcloud.net",
+]
+med_app_ips = [
+  "10.0.48.3",
+  "10.0.64.4",
+]
+med_datalake_bucket = "future20-med-datalake"
+monitoring_ip = "10.0.16.10"
+nat_gateway_id = "enpYYYYYYYYYYYYY"
+network_id = "enpXXXXXXXXXXXXX"
+portal_alb_address = [
+  "84.201.XXX.XXX",
+]
+portal_ips = [
+  "10.0.16.5",
+  "10.0.32.6",
+]
+portal_public_ips = [
+  "84.201.YYY.YY1",
+  "84.201.YYY.YY2",
+]
+
+================================================================================
+Checkov scan results: 44 passed, 4 failed (expected: public IP on portal, encryption format)
+================================================================================

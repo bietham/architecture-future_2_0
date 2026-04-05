@@ -1,0 +1,181 @@
+---
+title: "Data Flow Diagram — Будущее 2.0"
+---
+
+flowchart TB
+    subgraph USERS["Внешние участники"]
+        P["Пациент"]
+        OP["Оператор клиники"]
+        DOC["Врач"]
+        BK["Клиент банка"]
+        MGR["Руководитель / Аналитик"]
+        PHARMA["Фарма-партнёр"]
+        ELEC["Партнёр: электроника"]
+    end
+
+    subgraph DOMAIN_MED["Домен: Медицина"]
+        direction TB
+        MED_CIS["Клиническая информационная система (КИС)"]
+        MED_DB[("Медицинская БД\n(карты, истории болезней,\nрезультаты исследований)")]
+        MED_SCHED["Модуль расписания\nи записи пациентов"]
+        MED_INV["Модуль инвентаризации\nмед. оборудования и расходников"]
+        MED_HR["Модуль управления\nперсоналом клиник"]
+        MED_DP["Дата-продукт:\nМедицинская аналитика\n(агрегаты без мед. карт)"]
+        MED_LAKE[("Data Lake:\nснимки, DICOM,\nрезультаты исследований")]
+
+        MED_CIS --> MED_DB
+        MED_CIS --> MED_SCHED
+        MED_DB --> MED_DP
+        MED_INV --> MED_DP
+        MED_HR --> MED_DP
+        MED_DB --> MED_LAKE
+    end
+
+    subgraph DOMAIN_FIN["Домен: Финтех"]
+        direction TB
+        FIN_SRV["Финтех-сервисы\n(Golang + Java)"]
+        FIN_DB[("Финансовая БД\n(счета, кредиты,\nтранзакции)")]
+        FIN_SCORING["Скоринг-сервис"]
+        FIN_COMPL["Compliance-сервис\n(AML / KYC)"]
+        FIN_DP["Дата-продукт:\nФинансовая аналитика\n(выручка, P&L, портфель)"]
+        FIN_REG["Регуляторная\nотчётность"]
+
+        FIN_SRV --> FIN_DB
+        FIN_DB --> FIN_DP
+        FIN_DB --> FIN_REG
+        FIN_SRV --> FIN_SCORING
+        FIN_SRV --> FIN_COMPL
+    end
+
+    subgraph DOMAIN_AI["Домен: ИИ-сервисы"]
+        direction TB
+        AI_DIAG["ИИ-диагностика\n(Python / ML)"]
+        AI_RECOM["Рекомендации лечения"]
+        AI_MODELS[("Хранилище моделей\n(Model Registry)")]
+        AI_DP["Дата-продукт:\nИИ-аналитика\n(метрики моделей,\nстатистика диагностик)"]
+
+        AI_DIAG --> AI_MODELS
+        AI_RECOM --> AI_MODELS
+        AI_DIAG --> AI_DP
+        AI_RECOM --> AI_DP
+    end
+
+    subgraph DOMAIN_CORP["Домен: Корпоративный (Головной офис)"]
+        direction TB
+        CORP_HR["HR-система"]
+        CORP_FIN["Бухгалтерия и\nфинансовый учёт"]
+        CORP_ERP["Управление закупками\nи основными средствами"]
+        CORP_DB[("Корпоративная БД")]
+        CORP_DP["Дата-продукт:\nКорпоративная аналитика\n(сводные KPI, HR-метрики,\nP&L по направлениям)"]
+
+        CORP_HR --> CORP_DB
+        CORP_FIN --> CORP_DB
+        CORP_ERP --> CORP_DB
+        CORP_DB --> CORP_DP
+    end
+
+    subgraph DOMAIN_PARTNER["Домен: Партнёры (будущий)"]
+        direction TB
+        PART_PHARMA["Фарма-интеграция\n(API-адаптер)"]
+        PART_ELEC["Интеграция электроники\n(API-адаптер)"]
+        PART_DP["Дата-продукт:\nПартнёрская аналитика\n(поставки, наличие)"]
+
+        PART_PHARMA --> PART_DP
+        PART_ELEC --> PART_DP
+    end
+
+    subgraph INTEGRATION["Интеграционный слой"]
+        KAFKA{{"Kafka\n(шина событий)"}}
+        APIGW{{"API Gateway"}}
+    end
+
+    subgraph ANALYTICS["Аналитическая платформа"]
+        CLOUD_DWH[("Cloud DWH\n(Snowflake / BigQuery)")]
+        PORTAL["Портал самообслуживания\n(витрина данных)"]
+        SEM["Семантический слой\n(dbt / Cube.js)"]
+        BI["BI-движок\n(Power BI / Superset)"]
+
+        CLOUD_DWH --> SEM
+        SEM --> BI
+        BI --> PORTAL
+    end
+
+    subgraph LEGACY["Легаси (временно)"]
+        LEG_DWH[("Legacy DWH\nSQL Server 2008")]
+        LEG_ESB["Legacy ESB\nApache Camel"]
+    end
+
+    %% === Потоки от пользователей ===
+    P -- "Запись на приём" --> MED_SCHED
+    OP -- "Ввод данных пациента" --> MED_CIS
+    DOC -- "Результаты осмотра,\nназначения" --> MED_CIS
+    BK -- "Заявка на кредит,\nоплата" --> FIN_SRV
+    MGR -- "Запрос отчётов,\nдашборды" --> PORTAL
+    PHARMA -- "Каталог препаратов,\nпоставки" --> PART_PHARMA
+    ELEC -- "Каталог оборудования,\nсервис" --> PART_ELEC
+
+    %% === Потоки между доменами через Kafka ===
+    MED_CIS -- "Событие: пациент принят,\nуслуга оказана" --> KAFKA
+    FIN_SRV -- "Событие: платёж,\nкредит выдан" --> KAFKA
+    AI_DIAG -- "Событие: диагноз\nсформирован" --> KAFKA
+    CORP_FIN -- "Событие: зарплата\nначислена, закупка" --> KAFKA
+
+    KAFKA -- "Данные об оказанных\nуслугах для выставления\nсчетов" --> FIN_SRV
+    KAFKA -- "Финансовые события\nдля консолидации" --> CORP_FIN
+    KAFKA -- "Кадровые события\nклиник" --> CORP_HR
+
+    %% === Потоки через API Gateway ===
+    MED_CIS -- "Запрос диагностики\nпо снимку (sync)" --> APIGW
+    APIGW -- "Запрос к ИИ модели" --> AI_DIAG
+    AI_DIAG -- "Результат диагностики" --> APIGW
+    APIGW -- "Результат обратно в КИС" --> MED_CIS
+
+    FIN_SRV -- "Запрос скоринга\nклиента (sync)" --> APIGW
+    APIGW -- "Данные для скоринга" --> FIN_SCORING
+
+    %% === Потоки медицинских данных для ИИ ===
+    MED_LAKE -- "Снимки, DICOM,\nрезультаты исследований\n(batch)" --> AI_DIAG
+
+    %% === Публикация дата-продуктов в Cloud DWH ===
+    MED_DP -- "Агрегаты: загрузка клиник,\nперсонал, инвентаризация" --> CLOUD_DWH
+    FIN_DP -- "Выручка, кредитный\nпортфель, P&L" --> CLOUD_DWH
+    AI_DP -- "Метрики моделей,\nстатистика диагностик" --> CLOUD_DWH
+    CORP_DP -- "Сводные KPI,\nHR, бюджеты" --> CLOUD_DWH
+    PART_DP -- "Поставки, наличие\nпрепаратов и оборудования" --> CLOUD_DWH
+
+    %% === Legacy: CDC миграция ===
+    LEG_DWH -. "CDC: поэтапная\nмиграция данных" .-> KAFKA
+    LEG_ESB -. "Оставшиеся\nинтеграции\n(постепенный вывод)" .-> KAFKA
+
+    %% === Сценарий: Интеграция нового финтех-сервиса ===
+    %% FIN_SRV публикует события в Kafka -> другие домены подписываются
+    %% FIN_DP обновляется -> Cloud DWH -> Портал
+
+    %% === Сценарий: ИИ анализ медицинских данных ===
+    %% MED_LAKE (batch) -> AI_DIAG (обучение)
+    %% MED_CIS -> API GW -> AI_DIAG -> API GW -> MED_CIS (online inference)
+
+    %% === Стилизация ===
+    classDef domainMed fill:#FFF2CC,stroke:#D6B656,stroke-width:2px
+    classDef domainFin fill:#D5E8D4,stroke:#82B366,stroke-width:2px
+    classDef domainAI fill:#E1D5E7,stroke:#9673A6,stroke-width:2px
+    classDef domainCorp fill:#F8CECC,stroke:#B85450,stroke-width:2px
+    classDef domainPart fill:#DAE8FC,stroke:#6C8EBF,stroke-width:2px
+    classDef integration fill:#D4E1F5,stroke:#6C8EBF,stroke-width:2px
+    classDef analytics fill:#E6F3FF,stroke:#438DD5,stroke-width:2px
+    classDef legacy fill:#F5F5F5,stroke:#999999,stroke-width:1px,stroke-dasharray: 5 5
+    classDef dataproduct fill:#FFB366,stroke:#D6A656,stroke-width:2px
+    classDef db fill:#438DD5,color:#fff,stroke:#3C7FC0
+    classDef user fill:#08427B,color:#fff,stroke:#073B6B
+
+    class DOMAIN_MED domainMed
+    class DOMAIN_FIN domainFin
+    class DOMAIN_AI domainAI
+    class DOMAIN_CORP domainCorp
+    class DOMAIN_PARTNER domainPart
+    class KAFKA,APIGW integration
+    class PORTAL,SEM,BI analytics
+    class LEG_DWH,LEG_ESB legacy
+    class MED_DP,FIN_DP,AI_DP,CORP_DP,PART_DP dataproduct
+    class MED_DB,MED_LAKE,FIN_DB,CORP_DB,CLOUD_DWH,AI_MODELS db
+    class P,OP,DOC,BK,MGR,PHARMA,ELEC user
